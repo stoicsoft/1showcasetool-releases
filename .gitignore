@@ -1,0 +1,14 @@
+.DS_Store
+
+# Release artifacts belong on GitHub Releases, not in git history.
+*.dmg
+*.exe
+*.zip
+*.blockmap
+latest*.yml
+builder-debug.yml
+
+# Local/generated folders.
+release/
+dist/
+tmp/
