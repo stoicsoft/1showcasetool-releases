@@ -1,242 +1,118 @@
 <p align="center">
-  <img src="images/icon.png" alt="1ShowcaseTool" width="120">
+  <a href="https://1showcasetool.com"><img src="images/banner.png" alt="1ShowcaseTool: Click through your app once and ship the walkthrough." width="100%"></a>
 </p>
 
 <h1 align="center">1ShowcaseTool</h1>
 
-<p align="center"><strong>Click through your app once and get a walkthrough.</strong></p>
+<p align="center"><strong>Record a flow once and turn it into a film, a step-by-step guide, a 3D mockup or a click-through demo.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/stoicsoft/1showcasetool-releases/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple"></a>
-  <a href="https://github.com/stoicsoft/1showcasetool-releases/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows"></a>
-  <a href="https://1showcasetool.com"><img alt="Website" src="https://img.shields.io/badge/Website-1showcasetool.com-2563EB?style=for-the-badge"></a>
+  <a href="https://github.com/stoicsoft/1showcasetool-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/stoicsoft/1showcasetool-releases?label=latest&color=8A5A2B"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-8A5A2B">
+</p>
+
+<p align="center">
+  <a href="https://github.com/stoicsoft/1showcasetool-releases/releases/latest"><strong>Download</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://1showcasetool.com">Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://1showcasetool.com/changelog">Changelog</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/stoicsoft/1showcasetool-releases/issues">Report an issue</a>
 </p>
 
 ---
 
-This repository hosts the release artifacts and release notes for [1ShowcaseTool](https://1showcasetool.com) — a desktop app that records a setup flow once and turns it into a step-by-step guide someone else can actually follow.
+1ShowcaseTool is a desktop app for product demos and setup guides. You click through a flow once, in the browser or on the desktop, and the same take becomes an edited film, a written guide with an overlay that walks the reader through it, a 3D mockup or a click-through demo. Secrets are burned out of the pixels, and nothing can be generated, exported or shared until you have reviewed every step. Recording, redaction and rendering all happen on your machine.
 
-> **Local-first.** Recordings, screenshots, guides and credentials stay on your machine. Nothing leaves it unless you export or publish.
+- **Redaction that can't be undone.** Masks are opaque fills or secure pixelate burned into the frames, never a blur, and a review gate blocks every export until you sign off.
+- **Seven ways to record.** From a browser extension and a screen recorder to Autopilot, a scripted spec, or a coding agent recording the demo for you.
+- **Free with no time limit.** Every recorder and exporter works on the free tier; Pro, from $29 once, removes the watermark and adds styling.
 
----
+## Download
 
-## What it does
+<!-- release:download -->
+**Latest: [v1.20.2](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.2)**, released December 4, 2026.
 
-Writing setup documentation is the part nobody does. You perform the flow anyway — connect the API, create the key, paste it into the right field — so 1ShowcaseTool records that performance and turns it into the document.
-
-| Step | What happens |
-|------|--------------|
-| **Record** | Click through the flow once. Every click, keystroke, navigation and page state is captured with an ordered list of selectors and a cropped screenshot. |
-| **Redact** | Secrets are destroyed at capture time, then a mandatory review pass opens. Paint over anything that shouldn't ship, mask values into named placeholders, drop steps. |
-| **Explain** | Say what you did, who it's for, and what matters. This is most of what separates a usable guide from a list of clicks. |
-| **Generate** | Trace + screenshots + your prompt go to your AI agent CLI or your own API key, and come back as a guide. |
-| **Follow** | An overlay points at the next target, nudges a wrong click, offers "take me back" on the wrong page, and asks the model for help when someone is stuck. |
-| **Harvest** | At a step that produces a value — an API key, a client ID — the overlay offers to send it straight into the field it belongs to, on explicit confirmation, every time. |
-
----
-
-## Two recorders
-
-**Browser recorder.** A Chrome MV3 extension records web flows with the DOM intact — which is what makes selectors, live correction and value harvesting possible. Ten developer portals ship pre-approved; anything else is a per-site grant you approve in Chrome's own dialog. The manifest carries **no wildcard host permission** and never `<all_urls>`.
-
-**Desktop recorder.** For flows that leave the browser — a native installer, a desktop client, a terminal. Capture a display, a window, or a dragged-out region. On macOS it uses a native ScreenCaptureKit helper; each click becomes a guide step.
-
-**Screen recorder & studio.** The same capture, pointed at a different product: record a take, then trim it, apply an automatic camera, redraw the cursor, add a background, mask what shouldn't ship, and export MP4.
-
----
-
-## Redaction is destructive, and it gates everything
-
-This is the part the product is built around, not a feature bullet.
-
-- **Two layers.** Layer 1 runs inside the page *before any bytes leave it*. Layer 2 overwrites stored pixels and stored values.
-- **Fills are opaque rectangles, never blur.** Blur is a visual effect; this is a destruction primitive. There is no "unredact".
-- **A review gate blocks everything downstream.** Generation, export and publish all refuse until you acknowledge the review, and any edit to a session clears that acknowledgement.
-- **A guide file structurally cannot carry a secret.** Schema validation rejects a smuggled value rather than stripping it.
-- **Exported footage is re-encoded with the masks filled in**, so the file you hand over never contained those pixels.
-- **The redaction manifest is never hidden.** Whitelabel drops our name from an export; it never drops the record of what was masked. Someone auditing a guide they were handed can always see it.
-
----
-
-## Exports
-
-| Format | Notes |
-|--------|-------|
-| **Markdown** | Plain, portable, drops into any docs site. |
-| **Self-contained HTML** | One file, no external fetches — logos are embedded, not linked. |
-| **Animated walkthrough** | A deterministic HTML timeline, seeked frame by frame. |
-| **MP4** | WebCodecs → MP4. No FFmpeg, no external binary, no child process. |
-
-Guides can be generated in more than one language. Each extra language is a separate guide — the prose is translated, the selectors, URL patterns and placeholders never are.
-
----
-
-## Bring your own AI
-
-Generation runs through whichever transport you already have:
-
-- **An agent CLI you've installed and authenticated** — Claude Code, Codex, Gemini, Kimi, Amp, OpenCode, Qwen, Antigravity, Cline, Grok, Hermes, Cursor or Aider.
-- **Or your own API key** — Anthropic, OpenAI, Gemini, Azure OpenAI, or any OpenAI-compatible endpoint.
-
-Both paths produce the same guide. The key path exists so the app is usable without a terminal. Keys live in the OS keychain, never in plaintext config, and generation is never automatic — it runs when you ask for it.
-
----
-
-## Pricing
-
-**The free tier blocks nothing.** Every recorder, the entire redaction suite and every exporter work unlicensed. Pro is **$29 once** — no subscription, no trial clock — and includes 12 months of updates. The app keeps working after that; you just stop receiving new versions unless you renew.
-
-| | Free | Pro — $29 once |
+| Platform | Download | Size |
 |---|---|---|
-| Recorders — browser, desktop, studio | ✅ | ✅ |
-| Full redaction suite and review gate | ✅ | ✅ |
-| Every exporter — Markdown, HTML, walkthrough, MP4 | ✅ | ✅ |
-| Clean exports | First 10 guides | Unlimited |
-| Annotation styling, video look presets | Defaults | ✅ |
-| Extra languages, hiding the attribution line | — | ✅ |
+| macOS, Apple silicon | [`1ShowcaseTool-1-20-2-mac-arm64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-mac-arm64.dmg) | 232 MB |
+| macOS, Intel | [`1ShowcaseTool-1-20-2-mac-x64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-mac-x64.dmg) | 239 MB |
+| Windows installer | [`1ShowcaseTool-1-20-2-windows-setup.exe`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-windows-setup.exe) | 198 MB |
+| Linux, AppImage | [`1ShowcaseTool-1-20-2-linux.AppImage`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-linux.AppImage) | 230 MB |
+| Linux, Debian and Ubuntu (.deb) | [`1ShowcaseTool-1-20-2-linux-amd64.deb`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-linux-amd64.deb) | 176 MB |
+<!-- /release:download -->
 
-Past ten guides, a free install still exports — the assets simply carry a watermark. Pro settings are **clamped to defaults, never refused**: pick a colour on free and you still get a guide, with a note saying the default was used.
+On a Mac, pick the DMG for your chip and drag the app to Applications. Mac builds are signed and notarized, so Gatekeeper opens them without a warning. The Windows installer is not code-signed yet, so SmartScreen will ask on first run: choose **More info**, then **Run anyway**. Linux builds are unsigned; install the `.deb` with `sudo apt install ./1ShowcaseTool-*-linux-amd64.deb`, or make the AppImage executable and run it. The SHA-512 of every file is in the `latest*.yml` files attached to the release.
 
-Charging for redaction would be indefensible, so nothing in the licence can gate it.
+Older versions are on the [Releases](https://github.com/stoicsoft/1showcasetool-releases/releases) page.
 
----
+<!-- release:notes -->
+## What's new in 1.20.2
 
-## Platforms
+- **A redesigned workspace.** A narrow rail of icons replaces the sidebar, the library shows a thumbnail for every recording and guide and marks takes that still need review, and Settings opens on a list of categories.
+- **Export a film as an animated GIF.** Up to 30 fps and 1280 pixels on the long edge, with a size estimate first, made from the same reviewed, mask-burned frames as an MP4.
+- **Captions on review steps.** Guide generation reads a step's caption as the clearest statement of what it does; a caption that looks like a password or key is refused.
+- **One agent name, `stoicsoft_1showcasetool`.** Agent access writes one entry through the StoicSoft MCP gateway built into the app, moves existing `oneshowcasetool` entries on first start with a backup of each file, and lists many more coding agents.
+- **Oh My Pi, Mistral Vibe and DeepSeek Harness.** All three can now write guides and work in the studio chat; Mistral Vibe and DeepSeek Harness run read-only.
+- **Recording bar and fixes.** Restart or delete a take while recording; long Windows exports finish in minutes, npm-installed agents start on Windows, and Windows no longer offers an older version as an update.
 
-| Platform | Architecture | Release asset |
-|----------|--------------|---------------|
-| macOS | Apple Silicon (arm64) | `.dmg` |
-| macOS | Intel (x64) | `.dmg` |
-| Windows | x64 | `.exe` installer |
-| Linux | Roadmap | Not packaged yet |
+Recent releases: **1.19.0** added scripted recording, the tutorial harness for coding agents, and Autopilot on Windows. **1.17.0** added Autopilot and moved the app to Electron 44, which needs macOS 13 Ventura or later.
 
-electron-builder produces these names from the app source:
+[Full release notes](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.2)
+<!-- /release:notes -->
 
-```
-1ShowcaseTool-<version>-arm64.dmg      # macOS Apple Silicon
-1ShowcaseTool-<version>.dmg            # macOS Intel
-1ShowcaseTool Setup <version>.exe      # Windows x64 installer
-```
+## Features
 
-When auto-updates are enabled in the desktop source, the generated update manifests (`latest-mac.yml`, `latest.yml`) get attached to the same GitHub Release and the app reads its update feed from this repository.
+### Record
 
----
+- **Browser recorder.** A Chrome extension captures each click with its selectors and a cropped screenshot, and destroys credential-shaped fields inside the page before anything is captured.
+- **Desktop and screen recorders.** Capture a display, a window or a region for flows that leave the browser, as steps or as a continuous take with microphone, system audio and a camera bubble.
+- **Autopilot.** Describe the flow and a Claude model, on your own Anthropic key, performs it while each action becomes a step. It is the one source that sends screenshots off your machine, and only while the run is live.
+- **Scripted recording and tutorial harness.** Play a YAML spec with its narration timed first, or tell a connected coding agent to "record this feature demo". You approve every run, and every take waits for your review.
+
+### Edit
+
+- **Screen recording studio.** Edit, Review and Guide modes, a camera that pushes in on your clicks, a timeline where every bar can be copied and moved, clip speed up to 24×, captions, and arrows, boxes and text burned into the export.
+- **Screenshot studio.** Capture a still, set it in a device frame or a drawn scene, annotate it, animate it, and export PNG, WebP, GIF or APNG.
+- **3D Mockup and 3D World.** Stand a shot or clip in one of 23 unbranded 3D devices with a keyframed camera, or hang your screenshots in one of ten walkable venues and export the tour as an MP4.
+- **Music Studio.** Write a score once and fit it to any take's cuts, performed on your machine.
+
+### Redact
+
+- **Destructive redaction and review gate.** Two layers: secrets are destroyed in the page before capture, then masks overwrite the stored pixels. Generation, export and sharing wait for your review, and any edit reopens it. On macOS, an on-device OCR scan can suggest masks.
+
+### Share
+
+- **AI-written guides.** Turn a reviewed take into a guide, SOP or runbook with a coding agent CLI you already use or your own Anthropic, OpenAI, Gemini, Azure OpenAI or OpenAI-compatible key. Generation runs only when you ask.
+- **Follow-along overlay and value harvesting.** A browser-recorded guide points the reader at the next target, nudges a wrong click and offers a way back from the wrong page. When a step produces a key, it can deliver it into the field it belongs to, after you confirm.
+- **Many export formats.** Markdown, self-contained HTML, PDF, PowerPoint, SCORM 1.2, MP4, a click-through demo, a scrollytelling page and a LinkedIn carousel, all from the same take.
+
+## Updates
+
+1ShowcaseTool updates itself with electron-updater. Each release carries `latest-mac.yml`, `latest-windows.yml` and `latest-linux.yml`; the app reads the one for your platform, downloads the new build (the ZIP on macOS, the setup `.exe` on Windows, the AppImage on Linux) and checks its SHA-512 before installing. You can check, download and relaunch into a new version from Settings ▸ About. The `.deb` is not in the update feed, so install new versions of it by hand. Free installs always get updates; Pro licences include 12 months of them. Only published releases are served; drafts are not.
 
 ## System requirements
 
-| | Minimum |
-|---|---|
-| **macOS** | 11 Big Sur or later. Screen Recording permission is required for the desktop recorder. Continuous video capture, microphone narration and pause need **macOS 15**; on older versions the desktop recorder falls back to still capture. |
-| **Windows** | Windows 10 or later, x64. |
-| **Browser recorder** | Chrome 120 or later. |
-| **Hardware** | 4 GB RAM (8 GB recommended), 500 MB disk space. Video export benefits from a hardware H.264 encoder. |
+- **macOS:** 13 Ventura or later, on Apple silicon or Intel. Desktop capture needs the Screen Recording permission. Continuous video capture, microphone and pause in the auto and manual recorders need macOS 15; the auto screen recorder and OCR mask suggestions are macOS-only.
+- **Windows:** 10 or later, 64-bit.
+- **Linux:** 64-bit (x86_64) with glibc, as a `.deb` or an AppImage.
+- **Browser recorder:** Chrome 120 or later. The extension is loaded from a folder the app exports (Settings ▸ Browser extension), not from the Chrome Web Store.
+- **Agent access:** Node.js 18 or newer on the coding agent's `PATH`.
 
-Packaged builds bundle everything they need — no Node.js or developer toolchain required.
+## Pricing
 
----
+- **Free:** $0, no account and no time limit. Every recorder, the full redaction suite and review gate, every exporter, the studio, Music Studio, 3D Mockup and 3D World. Your first 10 guides export without a mark; after that, and on every screenshot, mockup and world, free exports carry "Made with 1ShowcaseTool".
+- **Pro:** one payment of $29 for one device, $59 for three or $89 for five, with 12 months of updates; the version you have keeps working after that. Never watermarked, plus video look presets, caption and annotation styling, extra guide languages, Compose with AI, all six music moods and hiding the attribution line.
+- A StoicSoft bundle key also activates Pro.
 
-## Getting started
-
-1. **Download** the build for your platform from [Releases](https://github.com/stoicsoft/1showcasetool-releases/releases/latest).
-2. **Pick a transport** — sign in to an agent CLI you already use, or paste an API key in Settings.
-3. **Load the browser extension** if you want to record web flows, and press **Connect** in its popup. Pairing needs one human approval in the app window, once per install.
-4. **Record a flow**, review and redact what was captured, and acknowledge the gate.
-5. **Describe what you did**, then generate.
-6. **Export** it, or hand it to someone and let the overlay walk them through it.
-
----
-
-## Verifying downloads
-
-Download only from [this repository's Releases page](https://github.com/stoicsoft/1showcasetool-releases/releases) or from [1showcasetool.com](https://1showcasetool.com). Each release lists the SHA-256 of every asset in its notes — check it before you install:
-
-```sh
-shasum -a 256 1ShowcaseTool-<version>-arm64.dmg   # macOS
-certutil -hashfile "1ShowcaseTool Setup <version>.exe" SHA256   # Windows
-```
-
-macOS builds run under the hardened runtime with only the entitlements the recorder needs — microphone input and JIT — and the native capture helper inherits them so it stays inside 1ShowcaseTool's own permission grant rather than prompting separately.
-
-> **Note on the current track.** Builds on this track are not yet Developer ID signed or notarized, so macOS Gatekeeper and Windows SmartScreen will warn on first run. On macOS, open the app from Finder's right-click → **Open**. Signing and notarization land before the first stable release; this note comes down when they do.
-
----
-
-## Privacy
-
-- Guides, screenshots, recordings and settings live in a local SQLite database and a local media directory.
-- API keys and licence material live in the macOS Keychain or Windows Credential Manager, consolidated into a single vault item. The database stores non-secret configuration only.
-- Raw footage has no export path at all. It stays in the app's private directory until an export composites it into new frames, and anything nobody returns to is deleted after 7 days.
-- Outbound network requests go to the AI provider you configured and, for a licensed install, the licence server. Nothing else.
-
----
-
-## FAQ
-
-<details>
-<summary><strong>Does my recording go to the cloud?</strong></summary>
-
-No. Recording, redaction, editing and export all run on your machine. The only thing that leaves is the generation request — your trace, screenshots and prompt — sent to the AI provider you chose. If you use a local agent CLI, that request goes wherever that CLI is already configured to send it.
-</details>
-
-<details>
-<summary><strong>What stops a password ending up in a guide?</strong></summary>
-
-Three things, in order. Credential-shaped fields are destroyed in the page before the screenshot is taken. A mandatory review pass shows you everything that was captured and refuses to let you generate, export or publish until you acknowledge it. And the guide file's schema has no field that can carry a value — a smuggled one fails validation rather than being quietly stripped.
-</details>
-
-<details>
-<summary><strong>Can someone replay a desktop recording?</strong></summary>
-
-No. Guides from the desktop recorder are documentation, not automation — there is no DOM to point at, so live correction and harvesting only apply to browser recordings. The app enforces that in three separate places rather than relying on you to know it.
-</details>
-
-<details>
-<summary><strong>Do I need to keep paying to keep the app?</strong></summary>
-
-No. A Pro licence is a one-time purchase with a one-year window for updates. The version you have keeps working after that; you just stop receiving new ones until you renew.
-</details>
-
-<details>
-<summary><strong>Why is there a watermark on my export?</strong></summary>
-
-A free install exports its first ten guides clean. Past that, exports carry a small mark. It is resolved at export time, not stamped on the guide — buying a licence makes the very next export clean, with nothing to regenerate.
-</details>
-
-<details>
-<summary><strong>Is Linux supported?</strong></summary>
-
-Not yet. The current targets are macOS and Windows.
-</details>
-
----
+Details on [1showcasetool.com/pricing](https://1showcasetool.com/pricing).
 
 ## Support
 
-- **Issues** — [GitHub Issues](https://github.com/stoicsoft/1showcasetool-releases/issues)
-- **Changelog** — [CHANGELOG.md](CHANGELOG.md)
-- **Email** — [hello@stoicsoft.com](mailto:hello@stoicsoft.com)
-
-## Links
-
-- **Website** — [1showcasetool.com](https://1showcasetool.com)
-- **Pricing** — [1showcasetool.com/pricing](https://1showcasetool.com/pricing)
-- **Releases** — [GitHub Releases](https://github.com/stoicsoft/1showcasetool-releases/releases)
-
-## License
-
-1ShowcaseTool is proprietary software. See [1showcasetool.com/terms](https://1showcasetool.com/terms) for terms.
+- **Bugs and requests:** [GitHub Issues](https://github.com/stoicsoft/1showcasetool-releases/issues)
+- **Email:** [hello@stoicsoft.com](mailto:hello@stoicsoft.com)
 
 ---
 
-## Keywords
-
-step-by-step guide generator, screen recording to documentation, interactive walkthrough, software onboarding, SOP generator, runbook generator, click-through documentation, browser recorder, desktop screen recorder, screenshot annotation, automatic redaction, credential redaction, local-first desktop app, BYOK AI, agent CLI, guided walkthrough overlay, onboarding automation, API setup guide, developer portal documentation, MP4 export, self-contained HTML export, Electron app, macOS, Windows, StoicSoft
-
----
-
-<p align="center">
-  <strong>Do the flow once. Hand over the guide.</strong><br>
-  <a href="https://1showcasetool.com">1showcasetool.com</a>
-</p>
-
-<p align="center">Built with care by <a href="https://stoicsoft.com">StoicSoft</a></p>
+<p align="center">Made by <a href="https://stoicsoft.com">StoicSoft</a> · This repository hosts installers and the update feed; the source code lives elsewhere.</p>
