@@ -88,6 +88,26 @@ Recent releases: **1.19.0** added scripted recording, the tutorial harness for c
 - **Follow-along overlay and value harvesting.** A browser-recorded guide points the reader at the next target, nudges a wrong click and offers a way back from the wrong page. When a step produces a key, it can deliver it into the field it belongs to, after you confirm.
 - **Many export formats.** Markdown, self-contained HTML, PDF, PowerPoint, SCORM 1.2, MP4, a click-through demo, a scrollytelling page and a LinkedIn carousel, all from the same take.
 
+## Screenshots
+
+<p align="center"><img src="images/screenshots/01-studio-timeline.jpg" alt="The screen recording studio in Edit mode: a recorded settings page on a gradient background, the Look panel, and a timeline with tracks for keys, clips, mic, system audio, camera, notes, masks and music" width="100%"></p>
+<p align="center"><sub><b>Screen recording studio.</b> Edit a take on a timeline with a track for each kind of change, from camera push-ins to the masks burned into the export.</sub></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="images/screenshots/02-autopilot-setup.jpg" alt="Autopilot setup: a brief for the computer, a choice between one window and a whole display, a grid of open windows to pick from, and notes on what leaves the machine" width="380"><br><sub><b>Autopilot.</b> Describe the flow, pick the window it may work in, and read what leaves your machine before you start.</sub></td>
+    <td width="50%" valign="top"><img src="images/screenshots/03-autopilot-live.jpg" alt="Autopilot running: the current action, counts of steps, actions and turns, Pause, Take over and Stop run buttons, and the list of steps recorded so far" width="380"><br><sub><b>Autopilot, running.</b> Each action becomes a step as it happens, and you can pause, take over or stop the run.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="images/screenshots/04-scripted-recording.jpg" alt="Scripted recording: a spec with numbered Say, Click and Point steps, their narration lines and targets, and checks listed before the run starts" width="380"><br><sub><b>Scripted recording.</b> A spec plays step by step with its narration timed first, and the take waits for your review.</sub></td>
+    <td width="50%" valign="top"><img src="images/screenshots/05-handoff-review.jpg" alt="Handoff review: a queue of takes recorded by a coding agent, a shut review gate, the checks to read before watching, the step guide and the output files" width="380"><br><sub><b>Handoff review.</b> Takes a coding agent recorded wait here, and nothing exports until you have watched them.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="images/screenshots/06-review-and-redact.jpg" alt="Review and redact: the filmstrip of steps, a frame with its API key field masked in black, the destructive crop and mask tools, and a banner saying generation, export and publish are locked" width="380"><br><sub><b>Review and redact.</b> Masks overwrite the stored pixels, and generation, export and sharing stay locked until the review is done.</sub></td>
+    <td></td>
+  </tr>
+</table>
+
 ## Updates
 
 1ShowcaseTool updates itself with electron-updater. Each release carries `latest-mac.yml`, `latest-windows.yml` and `latest-linux.yml`; the app reads the one for your platform, downloads the new build (the ZIP on macOS, the setup `.exe` on Windows, the AppImage on Linux) and checks its SHA-512 before installing. You can check, download and relaunch into a new version from Settings ▸ About. The `.deb` is not in the update feed, so install new versions of it by hand. Free installs always get updates; Pro licences include 12 months of them. Only published releases are served; drafts are not.
