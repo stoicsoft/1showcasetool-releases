@@ -32,15 +32,15 @@
 ## Download
 
 <!-- release:download -->
-**Latest: [v1.20.2](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.2)**, released December 4, 2026.
+**Latest: [v1.20.3](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.3)**, released December 8, 2026.
 
 | Platform | Download | Size |
 |---|---|---|
-| macOS, Apple silicon | [`1ShowcaseTool-1-20-2-mac-arm64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-mac-arm64.dmg) | 232 MB |
-| macOS, Intel | [`1ShowcaseTool-1-20-2-mac-x64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-mac-x64.dmg) | 239 MB |
-| Windows installer | [`1ShowcaseTool-1-20-2-windows-setup.exe`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-windows-setup.exe) | 198 MB |
-| Linux, AppImage | [`1ShowcaseTool-1-20-2-linux.AppImage`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-linux.AppImage) | 230 MB |
-| Linux, Debian and Ubuntu (.deb) | [`1ShowcaseTool-1-20-2-linux-amd64.deb`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.2/1ShowcaseTool-1-20-2-linux-amd64.deb) | 176 MB |
+| macOS, Apple silicon | [`1ShowcaseTool-1-20-3-mac-arm64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.3/1ShowcaseTool-1-20-3-mac-arm64.dmg) | 232 MB |
+| macOS, Intel | [`1ShowcaseTool-1-20-3-mac-x64.dmg`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.3/1ShowcaseTool-1-20-3-mac-x64.dmg) | 239 MB |
+| Windows installer | [`1ShowcaseTool-1-20-3-windows-setup.exe`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.3/1ShowcaseTool-1-20-3-windows-setup.exe) | 198 MB |
+| Linux, AppImage | [`1ShowcaseTool-1-20-3-linux.AppImage`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.3/1ShowcaseTool-1-20-3-linux.AppImage) | 230 MB |
+| Linux, Debian and Ubuntu (.deb) | [`1ShowcaseTool-1-20-3-linux-amd64.deb`](https://github.com/stoicsoft/1showcasetool-releases/releases/download/v1.20.3/1ShowcaseTool-1-20-3-linux-amd64.deb) | 176 MB |
 <!-- /release:download -->
 
 On a Mac, pick the DMG for your chip and drag the app to Applications. Mac builds are signed and notarized, so Gatekeeper opens them without a warning. The Windows installer is not code-signed yet, so SmartScreen will ask on first run: choose **More info**, then **Run anyway**. Linux builds are unsigned; install the `.deb` with `sudo apt install ./1ShowcaseTool-*-linux-amd64.deb`, or make the AppImage executable and run it. The SHA-512 of every file is in the `latest*.yml` files attached to the release.
@@ -48,18 +48,12 @@ On a Mac, pick the DMG for your chip and drag the app to Applications. Mac build
 Older versions are on the [Releases](https://github.com/stoicsoft/1showcasetool-releases/releases) page.
 
 <!-- release:notes -->
-## What's new in 1.20.2
+## What's new in 1.20.3
 
-- **A redesigned workspace.** A narrow rail of icons replaces the sidebar, the library shows a thumbnail for every recording and guide and marks takes that still need review, and Settings opens on a list of categories.
-- **Export a film as an animated GIF.** Up to 30 fps and 1280 pixels on the long edge, with a size estimate first, made from the same reviewed, mask-burned frames as an MP4.
-- **Captions on review steps.** Guide generation reads a step's caption as the clearest statement of what it does; a caption that looks like a password or key is refused.
-- **One agent name, `stoicsoft_1showcasetool`.** Agent access writes one entry through the StoicSoft MCP gateway built into the app, moves existing `oneshowcasetool` entries on first start with a backup of each file, and lists many more coding agents.
-- **Oh My Pi, Mistral Vibe and DeepSeek Harness.** All three can now write guides and work in the studio chat; Mistral Vibe and DeepSeek Harness run read-only.
-- **Recording bar and fixes.** Restart or delete a take while recording; long Windows exports finish in minutes, npm-installed agents start on Windows, and Windows no longer offers an older version as an update.
+- **OpenCode installed as `opencode2`.** The app looks for OpenCode under both `opencode` and `opencode2`, so an install from OpenCode 2's npm package appears in the AI picker and Settings ▸…
+- **Fixed openCode 1 working in the folder 1ShowcaseTool was started from.** OpenCode 1 could read and write files in the folder the app was launched from (such as a terminal's current folder) rather than the folder chosen for…
 
-Recent releases: **1.19.0** added scripted recording, the tutorial harness for coding agents, and Autopilot on Windows. **1.17.0** added Autopilot and moved the app to Electron 44, which needs macOS 13 Ventura or later.
-
-[Full release notes](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.2)
+[Full release notes](https://github.com/stoicsoft/1showcasetool-releases/releases/tag/v1.20.3)
 <!-- /release:notes -->
 
 ## Features
